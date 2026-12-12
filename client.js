@@ -29,9 +29,12 @@ window.__ModuleLoader__.load({
     flex: 0 0 auto; min-width: 0; max-width: 100%;
   }
   [data-conversation-region="composer"] [class*="_row"] { gap: 8px; padding-inline: 6px; }
+  /* The dock has a fixed row height: wrapping it would clip the second line.
+     Keep one row and let the meter truncate instead. */
   [data-conversation-region="composer"] [data-composer-dock] {
-    flex-wrap: wrap; gap: 6px; justify-content: flex-start;
+    flex-wrap: nowrap; gap: 6px; overflow: hidden;
   }
+  [data-conversation-region="composer"] [data-composer-dock] > * { min-width: 0; }
 }
 `;
 
