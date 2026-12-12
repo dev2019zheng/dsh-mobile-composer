@@ -1,0 +1,22 @@
+{
+  "name": "dsh-mobile-composer",
+  "version": "0.1.0",
+  "description": "DSH Web plugin: mobile polish for the composer — the trigger row wraps instead of squeezing, gaps tighten, and the dock stays readable on a phone.",
+  "type": "module",
+  "license": "MIT",
+  "keywords": ["dsh", "dsh-plugin", "mobile", "composer", "responsive"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dev2019zheng/dsh-mobile-composer.git"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js"
+  },
+  "files": ["index.js", "client.js", "cordis.patch.yml", "README.md", "LICENSE"],
+  "engines": { "node": ">=22" },
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": { "platform": "web", "immediately": true }
+  }
+}

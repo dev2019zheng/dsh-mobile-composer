@@ -1,0 +1,4 @@
+- insert:
+    - id: mobile-composer
+      name: 'dsh-mobile-composer'
+      config: {}
