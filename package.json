@@ -1,6 +1,6 @@
 {
   "name": "dsh-mobile-composer",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "DSH Web plugin: mobile polish for the composer — the trigger row wraps instead of squeezing, gaps tighten, and the dock stays readable on a phone.",
   "type": "module",
   "license": "MIT",

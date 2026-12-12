@@ -29,12 +29,23 @@ window.__ModuleLoader__.load({
     flex: 0 0 auto; min-width: 0; max-width: 100%;
   }
   [data-conversation-region="composer"] [class*="_row"] { gap: 8px; padding-inline: 6px; }
-  /* The dock has a fixed row height: wrapping it would clip the second line.
-     Keep one row and let the meter truncate instead. */
+  /* One row only — the composer card clips a second line. The status text and
+     the context meter together already exceed 390px, so the pill is pinned
+     first and the meter yields on narrow screens. */
   [data-conversation-region="composer"] [data-composer-dock] {
-    flex-wrap: nowrap; gap: 6px; overflow: hidden;
+    flex-wrap: nowrap; gap: 6px; overflow: hidden; justify-content: flex-start;
   }
   [data-conversation-region="composer"] [data-composer-dock] > * { min-width: 0; }
+  [data-conversation-region="composer"] [data-composer-dock] > [data-usage-meter="root"] {
+    order: -1; flex: 0 0 auto;
+  }
+
+  /* The status text plus the context meter already fill a 390px row, so the
+     meter is dropped on phones instead of being cut to "45.8M tok · 缓存命…".
+     The full figure stays one tap away in the usage panel. */
+  [data-conversation-region="composer"] [data-composer-dock] > :not([data-usage-meter="root"]) {
+    display: none;
+  }
 }
 `;
 
@@ -55,4 +66,4 @@ window.__ModuleLoader__.load({
       internals: { CSS_TEXT },
     };
   },
-});
+})
